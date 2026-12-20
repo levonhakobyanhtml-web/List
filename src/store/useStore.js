@@ -59,7 +59,14 @@ export const useStore = create((set) => ({
             category: 'Էլեկտրոնիկա',
             image: 'https://img.list.am/g/439/104301439.webp',
         },
-
+        {
+            id: 6,
+            title: 'Mercedes-Benz E-Class 2018',
+            price: '12 700 $',
+            location: 'Էրեբունի',
+            category: 'Տրանսպորտ',
+            image: 'https://img.list.am/g/466/105095466.webp',
+        },
 
 
 
