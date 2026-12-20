@@ -83,7 +83,14 @@ export const useStore = create((set) => ({
             category: 'Տրանսպորտ',
             image: 'https://img.list.am/f/226/105007226.webp',
         },
-
+        {
+            id: 10,
+            title: 'Lamborghini Urus, 4.0 լ, լիաքարշ, 2026 թ., դեղին',
+            price: '€290,000',
+            location: 'Գերմանիա',
+            category: 'Անշարժ գույք',
+            image: 'https://img.list.am/r/011/100232011.webp',
+        },
    
     ],
 
