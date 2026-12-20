@@ -67,7 +67,14 @@ export const useStore = create((set) => ({
             category: 'Տրանսպորտ',
             image: 'https://img.list.am/g/466/105095466.webp',
         },
-
+        {
+            id: 7,
+            title: 'Toyota Camry 2020',
+            price: '24 000 $',
+            location: '2020 թ., 54,000 կմ, Բենզին Կենտրոն',
+            category: 'Տրանսպորտ',
+            image: 'https://img.list.am/g/752/102468752.webp',
+        },
 
 
    
