@@ -99,6 +99,14 @@ export const useStore = create((set) => ({
             category: 'Անշարժ գույք',
             image: 'https://img.list.am/r/509/103772509.webp',
         },
+        {
+            id: 10,
+            title: '5 սենյականոց բնակարան նորակառույց շենքում, Ավան-Առինջ 1-ին միկրոշրջան Ավանում, 155 քմ, 7/14 հարկ',
+            price: '97,960,000֏',
+            location: '5 սեն., 155 քմ, 7/14 հարկ Ավան',
+            category: 'Անշարժ գույք',
+            image: 'https://img.list.am/g/090/105125090.webp',
+        },
     ],
 
     setSearchQuery: (query) => set({ searchQuery: query }),
