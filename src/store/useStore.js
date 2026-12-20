@@ -51,7 +51,14 @@ export const useStore = create((set) => ({
             category: 'Էլեկտրոնիկա',
             image: 'https://img.list.am/g/407/100158407.webp',
         },
-
+        {
+            id: 5,
+            title: 'Dyson Airwrap HS09 Max Jusper Plum 2026',
+            price: '239,000֏',
+            location: 'Կենտրոն',
+            category: 'Էլեկտրոնիկա',
+            image: 'https://img.list.am/g/439/104301439.webp',
+        },
 
 
 
