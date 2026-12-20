@@ -36,7 +36,7 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/r/949/94191949.webp',
         },
         {
-            id: 3,
+            id: 2,
             title: 'Սառնարան Samsung',
             price: '165 000 ֏',
             location: 'Նոր Էրեբունի',
@@ -44,7 +44,7 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/g/410/94128410.webp',
         },
         {
-            id: 4,
+            id: 3,
             title: 'MacBook Air M2 13"',
             price: '520 000 ֏',
             location: '15" - 15.9 Կենտրոն',
@@ -52,7 +52,7 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/g/407/100158407.webp',
         },
         {
-            id: 5,
+            id: 4,
             title: 'Dyson Airwrap HS09 Max Jusper Plum 2026',
             price: '239,000֏',
             location: 'Կենտրոն',
@@ -60,7 +60,7 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/g/439/104301439.webp',
         },
         {
-            id: 6,
+            id: 5,
             title: 'Mercedes-Benz E-Class 2018',
             price: '12 700 $',
             location: 'Էրեբունի',
@@ -68,7 +68,7 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/g/466/105095466.webp',
         },
         {
-            id: 7,
+            id: 6,
             title: 'Toyota Camry 2020',
             price: '24 000 $',
             location: '2020 թ., 54,000 կմ, Բենզին Կենտրոն',
@@ -76,7 +76,7 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/g/752/102468752.webp',
         },
         {
-            id: 9,
+            id: 7,
             title: 'BMW M8 Gran Coupe, 4.4 լ, լիաքարշ, 2020 թ.',
             price: '$68,000',
             location: 'Կենտրոն',
@@ -84,14 +84,21 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/f/226/105007226.webp',
         },
         {
-            id: 10,
+            id: 8,
             title: 'Lamborghini Urus, 4.0 լ, լիաքարշ, 2026 թ., դեղին',
             price: '€290,000',
             location: 'Գերմանիա',
             category: 'Անշարժ գույք',
             image: 'https://img.list.am/r/011/100232011.webp',
         },
-   
+        {
+            id: 9,
+            title: '2 սենյականոց բնակարան Կոմիտասում',
+            price: '350 000 ֏ / ամիս',
+            location: 'Երևան, Արաբկիր',
+            category: 'Անշարժ գույք',
+            image: 'https://img.list.am/r/509/103772509.webp',
+        },
     ],
 
     setSearchQuery: (query) => set({ searchQuery: query }),
