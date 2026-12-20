@@ -107,6 +107,14 @@ export const useStore = create((set) => ({
             category: 'Անշարժ գույք',
             image: 'https://img.list.am/g/090/105125090.webp',
         },
+        {
+            id: 11,
+            title: '',
+            price: '$500,000',
+            location: '3 սենյականոց բնակարան նորակառույց շենքում Նալբանդյան փողոցում կենտրոնում, 100 քմ, 4/10 հարկ',
+            category: 'Անշարժ գույք',
+            image: 'https://img.list.am/g/190/90253190.webp',
+        },
     ],
 
     setSearchQuery: (query) => set({ searchQuery: query }),
