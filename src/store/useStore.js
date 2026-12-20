@@ -36,14 +36,21 @@ export const useStore = create((set) => ({
             image: 'https://img.list.am/r/949/94191949.webp',
         },
         {
-            id: 2,
+            id: 3,
             title: 'Սառնարան Samsung',
             price: '165 000 ֏',
             location: 'Նոր Էրեբունի',
             category: 'Էլեկտրոնիկա',
             image: 'https://img.list.am/g/410/94128410.webp',
         },
-
+        {
+            id: 4,
+            title: 'MacBook Air M2 13"',
+            price: '520 000 ֏',
+            location: '15" - 15.9 Կենտրոն',
+            category: 'Էլեկտրոնիկա',
+            image: 'https://img.list.am/g/407/100158407.webp',
+        },
 
 
 
