@@ -75,7 +75,14 @@ export const useStore = create((set) => ({
             category: 'Տրանսպորտ',
             image: 'https://img.list.am/g/752/102468752.webp',
         },
-
+        {
+            id: 9,
+            title: 'BMW M8 Gran Coupe, 4.4 լ, լիաքարշ, 2020 թ.',
+            price: '$68,000',
+            location: 'Կենտրոն',
+            category: 'Տրանսպորտ',
+            image: 'https://img.list.am/f/226/105007226.webp',
+        },
 
    
     ],
