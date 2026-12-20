@@ -34,7 +34,22 @@ export const useStore = create((set) => ({
             location: 'Կենտրոն',
             category: 'Էլեկտրոնիկա',
             image: 'https://img.list.am/r/949/94191949.webp',
-        }
+        },
+        {
+            id: 2,
+            title: 'Սառնարան Samsung',
+            price: '165 000 ֏',
+            location: 'Նոր Էրեբունի',
+            category: 'Էլեկտրոնիկա',
+            image: 'https://img.list.am/g/410/94128410.webp',
+        },
+
+
+
+
+
+
+   
     ],
 
     setSearchQuery: (query) => set({ searchQuery: query }),
