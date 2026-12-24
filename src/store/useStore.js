@@ -5,6 +5,15 @@ export const useStore = create((set) => ({
   searchQuery: '',
   favorites: [],
 
+  helpSearch: '',
+  openFaqKey: null,
+
+  verifyStep: 1,
+  phone: '',
+  code: '',
+  verifyError: '',
+  isVerified: false,
+
   categories: [
     { name: 'Բոլորը' },
     { name: 'Անշարժ գույք' },
@@ -22,8 +31,6 @@ export const useStore = create((set) => ({
       location: 'Կենտրոն',
       category: 'Էլեկտրոնիկա',
       image: 'https://img.list.am/r/949/94191949.webp',
-      rating: 4.9,
-      reviews: 128,
     },
     {
       id: 2,
@@ -32,8 +39,6 @@ export const useStore = create((set) => ({
       location: 'Նոր Էրեբունի',
       category: 'Էլեկտրոնիկա',
       image: 'https://img.list.am/g/410/94128410.webp',
-      rating: 4.4,
-      reviews: 23,
     },
     {
       id: 3,
@@ -42,8 +47,6 @@ export const useStore = create((set) => ({
       location: '15" - 15.9 Կենտրոն',
       category: 'Էլեկտրոնիկա',
       image: 'https://img.list.am/g/407/100158407.webp',
-      rating: 4.8,
-      reviews: 84,
     },
     {
       id: 4,
@@ -52,8 +55,6 @@ export const useStore = create((set) => ({
       location: 'Կենտրոն',
       category: 'Էլեկտրոնիկա',
       image: 'https://img.list.am/g/439/104301439.webp',
-      rating: 4.6,
-      reviews: 41,
     },
     {
       id: 5,
@@ -62,8 +63,6 @@ export const useStore = create((set) => ({
       location: 'Էրեբունի',
       category: 'Տրանսպորտ',
       image: 'https://img.list.am/g/466/105095466.webp',
-      rating: 4.9,
-      reviews: 67,
     },
     {
       id: 6,
@@ -72,8 +71,6 @@ export const useStore = create((set) => ({
       location: '2020 թ., 54,000 կմ, Բենզին Կենտրոն',
       category: 'Տրանսպորտ',
       image: 'https://img.list.am/g/752/102468752.webp',
-      rating: 4.8,
-      reviews: 95,
     },
     {
       id: 7,
@@ -82,8 +79,6 @@ export const useStore = create((set) => ({
       location: 'Կենտրոն',
       category: 'Տրանսպորտ',
       image: 'https://img.list.am/f/226/105007226.webp',
-      rating: 5.0,
-      reviews: 52,
     },
     {
       id: 8,
@@ -92,8 +87,6 @@ export const useStore = create((set) => ({
       location: 'Գերմանիա',
       category: 'Տրանսպորտ',
       image: 'https://img.list.am/r/011/100232011.webp',
-      rating: 4.9,
-      reviews: 39,
     },
     {
       id: 9,
@@ -102,8 +95,6 @@ export const useStore = create((set) => ({
       location: 'Երևան, Արաբկիր',
       category: 'Անշարժ գույք',
       image: 'https://img.list.am/r/509/103772509.webp',
-      rating: 4.5,
-      reviews: 19,
     },
     {
       id: 10,
@@ -112,8 +103,6 @@ export const useStore = create((set) => ({
       location: '5 սեն., 155 քմ, 7/14 հարկ Ավան',
       category: 'Անշարժ գույք',
       image: 'https://img.list.am/g/090/105125090.webp',
-      rating: 4.7,
-      reviews: 31,
     },
     {
       id: 11,
@@ -122,8 +111,6 @@ export const useStore = create((set) => ({
       location: '3 սեն., 100 քմ, 4/10 հարկ Կենտրոն',
       category: 'Անշարժ գույք',
       image: 'https://img.list.am/g/190/90253190.webp',
-      rating: 4.9,
-      reviews: 44,
     },
     {
       id: 12,
@@ -132,8 +119,6 @@ export const useStore = create((set) => ({
       location: '3 սեն., 110 քմ, 12/14 հարկ Կենտրոն',
       category: 'Անշարժ գույք',
       image: 'https://img.list.am/g/395/90252395.webp',
-      rating: 4.6,
-      reviews: 28,
     },
   ],
 
@@ -146,4 +131,38 @@ export const useStore = create((set) => ({
         ? state.favorites.filter((favId) => favId !== id)
         : [...state.favorites, id],
     })),
+
+  setHelpSearch: (value) => set({ helpSearch: value }),
+  toggleFaq: (key) =>
+    set((state) => ({
+      openFaqKey: state.openFaqKey === key ? null : key,
+    })),
+
+  setPhone: (phone) => set({ phone, verifyError: '' }),
+  setCode: (code) => set({ code: code.replace(/\D/g, ''), verifyError: '' }),
+
+  sendVerificationCode: () =>
+    set((state) => {
+      const cleaned = state.phone.replace(/\s+/g, '')
+      if (cleaned.length < 8) {
+        return { verifyError: 'Խնդրում ենք մուտքագրել վավեր հեռախոսահամար։' }
+      }
+      return { verifyError: '', verifyStep: 2 }
+    }),
+
+  submitVerificationCode: () =>
+    set((state) => {
+      if (state.code.length !== 6) {
+        return { verifyError: 'Խնդրում ենք մուտքագրել 6-նիշանի հաստատման կոդը։' }
+      }
+      return { verifyError: '', isVerified: true }
+    }),
+
+  resetVerification: () =>
+    set({
+      verifyStep: 1,
+      code: '',
+      verifyError: '',
+      isVerified: false,
+    }),
 }))

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import Header from './component/Header/header'
 import Category from './component/CategoryCards/Category'
 import Cards from './component/Cards/Cards'
@@ -8,32 +8,58 @@ import FavoritesHeader from './Components/Header/header'
 import Nav from './Components/NavBar/Nav'
 import FavoritesFooter from './Components/Footer/Footer'
 
+import HelpText from './Help/Text/Text'
+import Verification from './ComponentSign/Verification/Verification'
+
 function App() {
-  const [page, setPage] = useState('home')
-
-  if (page === 'favorites') {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
-      <FavoritesHeader
-        onHome={() => setPage('home')}
-        onFavorites={() => setPage('favorites')}
-      />
-      <Nav />
-      <FavoritesFooter />
-    </div>
-  )
-}
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Header />
+              <Category />
+              <Cards />
+              <Footer />
+            </>
+          }
+        />
 
+        <Route
+          path="/favorites"
+          element={
+            <>
+              <FavoritesHeader />
+              <Nav />
+              <FavoritesFooter />
+            </>
+          }
+        />
 
-  return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
-      <Header
-        onHome={() => setPage('home')}
-        onFavorites={() => setPage('favorites')}
-      />
-      <Category />
-      <Cards />
-      <Footer />
+        <Route
+          path="/help"
+          element={
+            <>
+              <Header />
+              <HelpText />
+              <Footer />
+            </>
+          }
+        />
+
+        <Route
+          path="/verification"
+          element={
+            <>
+              <Header />
+              <Verification />
+              <Footer />
+            </>
+          }
+        />
+      </Routes>
     </div>
   )
 }
